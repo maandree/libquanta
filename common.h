@@ -4,6 +4,7 @@
 #include <limits.h>
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
 
 
 #define PALETTE_BASE_SIZE       offsetof(struct libquanta_palette, palette)
