@@ -4,7 +4,7 @@ NAME
 SYNOPSIS
 	#include <libquanta.h>
 
-	Link with -lquanta.
+	Link with -lquanta -lm.
 
 DESCRIPTION
 	The libquanta software library is a C library for colour
