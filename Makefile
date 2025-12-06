@@ -16,20 +16,13 @@ LIB_VERSION = $(LIB_MAJOR).$(LIB_MINOR)
 LIB_NAME = quanta
 
 
-OBJ_PUBLIC =\
+OBJ =\
 	libquanta_palette_size.o\
 	libquanta_malloc_palette.o\
 	libquanta_vquantise.o\
 	libquanta_quantise.o\
 	libquanta_vquantise_wu.o\
 	libquanta_quantise_wu.o
-
-OBJ_PRIVATE =\
-	libquanta_bigint_divmod_small__.o
-
-OBJ =\
-	$(OBJ_PUBLIC)\
-	$(OBJ_PRIVATE)
 
 HDR =\
 	libquanta.h\
@@ -38,7 +31,7 @@ HDR =\
 LOBJ = $(OBJ:.o=.lo)
 
 MAN3 =\
-	$(OBJ_PUBLIC:.o=.3)\
+	$(OBJ:.o=.3)\
 	struct_libquanta_image.3 libquanta_image.3\
 	struct_libquanta_channel.3 libquanta_channel.3\
 	struct_libquanta_palette.3 libquanta_palette.3\
