@@ -39,7 +39,7 @@ MAN3 =\
 MAN7 = libquanta.7
 
 
-all: libquanta.a libquanta.$(LIBEXT)
+all: libquanta.a libquanta.$(LIBEXT) demo
 $(OBJ): $(HDR)
 $(LOBJ): $(HDR)
 
@@ -56,6 +56,9 @@ libquanta.a: $(OBJ)
 
 libquanta.$(LIBEXT): $(LOBJ)
 	$(CC) $(LIBFLAGS) -o $@ $(LOBJ) $(LDFLAGS)
+
+demo: demo.o libquanta.a
+	$(CC) -o $@ demo.o libquanta.a $(LDFLAGS)
 
 install: libquanta.a libquanta.$(LIBEXT)
 	mkdir -p -- "$(DESTDIR)$(PREFIX)/lib"
@@ -85,6 +88,7 @@ uninstall:
 clean:
 	-rm -f -- *.o *.a *.lo *.su *.so *.so.* *.dll *.dylib
 	-rm -f -- *.gch *.gcov *.gcno *.gcda *.$(LIBEXT)
+	-rm -f -- demo
 
 .SUFFIXES:
 .SUFFIXES: .lo .o .c
