@@ -42,6 +42,7 @@ MAN7 = libquanta.7
 all: libquanta.a libquanta.$(LIBEXT) demo
 $(OBJ): $(HDR)
 $(LOBJ): $(HDR)
+demo.o: libquanta.h
 
 .c.o:
 	$(CC) -c -o $@ $< $(CFLAGS) $(CPPFLAGS)
